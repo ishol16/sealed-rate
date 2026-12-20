@@ -3,12 +3,108 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sealed Rate</title>
+  <title>SealedRate, confidential contractor auctions</title>
+  <meta name="description" content="Employers and contractors negotiate on BNB Chain without revealing budgets or losing bids, powered by Zama FHE.">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <header class="nav">
+    <a class="brand" href="#"><span class="mark">S</span> SealedRate</a>
+    <nav><a href="#how">How it works</a><a href="#demo">Model</a><a href="#live">BSC testnet</a><a href="#privacy">Privacy model</a></nav>
+    <button id="connect" class="button ghost">Connect wallet</button>
+  </header>
+
   <main>
-    <h1>Sealed Rate</h1>
-    <p>Frontend coming soon.</p>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">BNB Chain testnet, powered by Zama FHE</p>
+        <h1>Hire at the best rate.<br><span>Reveal neither side.</span></h1>
+        <p class="lead">The employer budget and every contractor asking rate stay encrypted. The contract compares ciphertexts, selects the lowest eligible bid, and reveals only the settlement result after the deadline.</p>
+        <div class="actions"><a class="button" href="#demo">Try the auction</a><a class="button ghost" href="#privacy">See what stays private</a></div>
+        <div class="proof"><span>Encrypted budget</span><span>Encrypted bids</span><span>FHE ranking</span><span>Limited reveal</span></div>
+      </div>
+      <aside class="auction-card" aria-label="Auction preview">
+        <div class="card-top"><span>Confidential payroll auction</span><b>OPEN</b></div>
+        <h2>Senior Solidity contractor</h2>
+        <p>Four week engagement, remote</p>
+        <div class="secret-row"><span>Employer maximum</span><strong>••••••</strong></div>
+        <div class="secret-row"><span>Contractor A</span><strong>••••••</strong></div>
+        <div class="secret-row"><span>Contractor B</span><strong>••••••</strong></div>
+        <div class="secret-row winner"><span>Best eligible rate</span><strong>Sealed until close</strong></div>
+        <p class="note">If these numbers were public, the negotiation would already be over.</p>
+      </aside>
+    </section>
+
+    <section id="how" class="section">
+      <p class="eyebrow">How it works</p><h2>Negotiation without information leakage</h2>
+      <div class="grid three">
+        <article><b>01</b><h3>Seal the budget</h3><p>The employer encrypts a maximum rate in the browser and posts only the ciphertext and job metadata hash.</p></article>
+        <article><b>02</b><h3>Seal every bid</h3><p>Contractors encrypt their asking rates. FHE checks eligibility and ranking without decrypting any bid.</p></article>
+        <article><b>03</b><h3>Reveal settlement only</h3><p>After the deadline, the winning index and rate open for payment. Losing bids and the budget remain sealed.</p></article>
+      </div>
+    </section>
+
+    <section id="demo" class="section demo">
+      <div>
+        <p class="eyebrow">Interactive model</p><h2>Run a sealed auction</h2>
+        <p>This local model mirrors the contract logic. Values never leave your browser here. The deployed version encrypts them with the Zama SDK before sending a transaction.</p>
+        <label>Employer maximum budget <input id="budget" type="number" min="1" value="1000"></label>
+        <label>Contractor bids, comma separated <input id="bids" value="900, 750, 1200"></label>
+        <button id="run" class="button">Close and reveal winner</button>
+      </div>
+      <div class="result" id="result" aria-live="polite">
+        <span>Settlement result</span><strong>Waiting for bids</strong><p>Only the winner and winning rate will appear here.</p>
+      </div>
+    </section>
+
+    <section id="live" class="section">
+      <p class="eyebrow">Live on BSC testnet, chain 97</p><h2>Run it onchain</h2>
+      <p class="lead">Connect a testnet wallet, then create a job, bid from another account, close after the deadline, reveal only the settlement result, and pay the winner in a confidential ERC-7984 token. Budget and bid values are encrypted in your browser with the Zama SDK before any transaction is sent. Rates are denominated in settlement token base units.</p>
+      <div class="grid three">
+        <article>
+          <b>Employer</b><h3>Create sealed job</h3>
+          <label>Job title <input id="job-title" value="Senior Solidity contractor"></label>
+          <label>Maximum budget, base units <input id="job-budget" type="number" min="1" value="1000"></label>
+          <label>Deadline, minutes from now <input id="job-minutes" type="number" min="1" value="10"></label>
+          <button id="create-job" class="button">Encrypt budget and create</button>
+        </article>
+        <article>
+          <b>Contractor</b><h3>Submit sealed bid</h3>
+          <label>Job ID <input id="job-id" type="number" min="1" value="1"></label>
+          <label>Asking rate, base units <input id="bid-rate" type="number" min="1" value="750"></label>
+          <button id="submit-bid" class="button">Encrypt rate and bid</button>
+          <p>One bid per address. The employer cannot bid on their own job, so switch accounts to test both sides.</p>
+        </article>
+        <article>
+          <b>Settlement</b><h3>Close, reveal, pay</h3>
+          <button id="close-job" class="button ghost">Close job after deadline</button>
+          <button id="reveal" class="button ghost">Reveal winner and rate</button>
+          <label>Confidential token, cUSDCMock <input id="token-address" value="0xbD875FBC6048461f703691793049Da082CeF9e78"></label>
+          <label>Settlement funding, base units <input id="shield-amount" type="number" min="1" value="1000"></label>
+          <button id="mint-mock" class="button ghost">Mint test USDCMock</button>
+          <button id="shield" class="button ghost">Shield into cUSDCMock</button>
+          <button id="settle" class="button">Pay winner confidentially</button>
+          <p>Payment uses the Zama SDK ERC-7984 confidential transfer, so the amount and balances stay encrypted onchain.</p>
+        </article>
+      </div>
+      <div class="result" style="margin-top:22px" aria-live="polite">
+        <span>Onchain status</span><strong id="live-status">Wallet not connected</strong>
+        <p id="live-detail">Contract 0xbd076E72E02D6f4F7011E0b1FA51202f2443a39B on BSC testnet.</p>
+      </div>
+    </section>
+
+    <section id="privacy" class="section">
+      <p class="eyebrow">Privacy model</p><h2>Who can decrypt what</h2>
+      <div class="table" role="table">
+        <div><b>Data</b><b>Employer</b><b>Bidder</b><b>Public</b></div>
+        <div><span>Budget</span><span>Own value</span><span>No</span><span>No</span></div>
+        <div><span>Own asking rate</span><span>No</span><span>Own value</span><span>No</span></div>
+        <div><span>Losing rates</span><span>No</span><span>No</span><span>No</span></div>
+        <div><span>Winner and rate</span><span>After close</span><span>After close</span><span>After close</span></div>
+      </div>
+    </section>
   </main>
+  <footer>SealedRate, built for Zama Developer Program Season 6 on BNB Chain testnet.</footer>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
