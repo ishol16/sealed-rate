@@ -80,7 +80,7 @@ Deployment address: see Live deployment below.
 - Deployed on BSC testnet, first encrypted `createJob` verified onchain.
 - Frontend wired end to end: Zama SDK browser encryption for budget and bids, public decryption of settlement handles only, and ERC-7984 confidential token settlement to the winner, defaulting to cUSDCMock on BSC testnet. The live panel also mints test USDCMock and shields it into cUSDCMock, so judges can fund settlement without a faucet.
 - Full settlement proven onchain 19 Dec 2026, job 2: encrypted budget 1000, encrypted bid 750, close after deadline, public reveal of winner and rate 750 only, USDCMock mint, shield into cUSDCMock, and confidential transfer to the winner. Reproduce with `npm run e2e:settlement` (needs a testnet wallet with tBNB, see `scripts/e2e-settlement.mjs`).
-- Next: public demo hosting, video, and X thread.
+- Public demo live at https://ishol16.github.io/sealed-rate/ , pitch video at https://youtu.be/w2BaRQM-BCw , and X thread at https://x.com/xwan_wanx/status/2134581312090415273 . Submitted to the Zama track of the BNB Privacy Hackathon on HackQuest on 20 Dec 2026, project page https://www.hackquest.io/projects/SealedRate .
 
 ## Security notes
 
